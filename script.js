@@ -317,10 +317,14 @@ scratchCanvas.addEventListener("keydown", (event) => {
 soundButton.addEventListener("click", () => setMusicEnabled(!musicEnabled));
 
 openButton.addEventListener("click", () => {
-  welcome.classList.add("is-opening");
-  window.setTimeout(() => welcome.remove(), 1250);
+  if (welcome.dataset.state) return;
+  welcome.dataset.state = "open";
+  welcome.classList.add("is-unwrapping");
   showerConfetti(96);
   setMusicEnabled(true);
+  window.setTimeout(() => { welcome.classList.add("is-revealing"); playRevealChime(); showerConfetti(44); }, 1300);
+  window.setTimeout(() => welcome.classList.add("is-opening"), 4300);
+  window.setTimeout(() => welcome.remove(), 5550);
 });
 
 $("sparkle-button").addEventListener("click", () => showerConfetti(46));
@@ -342,3 +346,43 @@ if ("IntersectionObserver" in window && !reducedMotion) {
 updateEventDetails();
 resizeScratchCard();
 window.addEventListener("resize", resizeScratchCard);
+
+/* Enhancements: flying butterflies and flip cards */
+function launchButterfly() {
+  if (reducedMotion || document.hidden) return;
+  const fly = document.createElement("span");
+  const symbols = ["🦋", "🦋", "✨", "🌸"];
+  fly.className = "fly";
+  fly.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  fly.style.top = `${10 + Math.random() * 75}vh`;
+  fly.style.setProperty("--t", `${8 + Math.random() * 6}s`);
+  document.body.append(fly);
+  fly.addEventListener("animationend", () => fly.remove(), { once: true });
+}
+openButton.addEventListener("click", () => {
+  launchButterfly();
+  window.setInterval(launchButterfly, 3200);
+}, { once: true });
+
+document.querySelectorAll(".flip-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    const flipped = card.getAttribute("aria-pressed") !== "true";
+    card.setAttribute("aria-pressed", String(flipped));
+    if (flipped) showerConfetti(18);
+  });
+});
+
+/* Split the finale text into letters for the staggered reveal */
+function splitLetters(el) {
+  const text = el.textContent;
+  el.textContent = "";
+  [...text].forEach((char, index) => {
+    const span = document.createElement("span");
+    span.className = "letter";
+    span.style.setProperty("--i", index);
+    span.textContent = char === " " ? "\u00a0" : char;
+    el.append(span);
+  });
+}
+splitLetters($("finale-name"));
+splitLetters($("finale-title"));
