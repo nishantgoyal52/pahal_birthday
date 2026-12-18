@@ -1,264 +1,469 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f2ff" />
-    <meta name="description" content="A fairytale invitation to celebrate Pahal's first birthday." />
-    <title>Pahal Is One! · A Fairytale Birthday</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Great+Vibes&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="sky-front" aria-hidden="true"><span class="sky-aurora sky-a1"></span><span class="sky-aurora sky-a2"></span><span class="sky-stars"></span><span class="sky-moon"></span></div>
-    <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pahal's First Birthday</title>
+<meta name="claude:search" content="Fairy tale, butterfly and Barbie pink invitation for Pahal's first birthday on 10 January 2027 at Seasons 24 Banquets, Dhanori, Pune. Door opening screen, background music, photo gallery, scratch card date reveal, countdown, flip cards, wish candle, schedule, map and add to calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1f4a;--rose:#ff3d8b;--lav:#efe4fb;--cream:#fff8f1;--gold:#d9a84e;--blush:#fbdcea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Quicksand',system-ui,sans-serif;font-weight:500;color:var(--plum);overflow-x:hidden;
+  background:linear-gradient(180deg,#ffe3f1 0%,#f7ddf7 45%,#e9e0ff 100%)}
+.serif{font-family:'Playfair Display',Georgia,serif}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:50;background:linear-gradient(90deg,var(--rose),var(--gold))}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+section{position:relative;z-index:1;padding:64px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--rose);font-weight:600;display:flex;align-items:center;gap:12px}
+.eyebrow::before,.eyebrow::after{content:"";width:36px;height:1px;background:var(--rose)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,6vw,3.4rem);margin:14px 0 8px;line-height:1.15}
+h2 em{color:var(--rose);text-shadow:0 0 22px rgba(255,61,139,.3)}
+.lead{max-width:560px;line-height:1.7;margin:0 auto;font-size:1.05rem;opacity:.85}
 
-    <div class="welcome" id="welcome" role="dialog" aria-label="Open Pahal's birthday invitation">
-      <div class="welcome-sparkle sparkle-a">✦</div>
-      <div class="welcome-sparkle sparkle-b">✧</div>
-      <div class="welcome-content">
-        <span class="butterfly welcome-butterfly welcome-butterfly-one" aria-hidden="true"><span></span></span>
-        <span class="butterfly welcome-butterfly welcome-butterfly-two" aria-hidden="true"><span></span></span>
-        <span class="butterfly welcome-butterfly welcome-butterfly-three" aria-hidden="true"><span></span></span>
-        <p class="welcome-kicker">Something magical is waiting <span aria-hidden="true">✨</span></p>
-        <p class="welcome-name">Pahal's</p>
-        <p class="welcome-title"><span class="welcome-one">1</span><sup>st</sup> Birthday</p>
-        <button class="gift-button" id="open-invite" type="button" aria-label="Tap the gift to open Pahal's first birthday invitation">
-          <span class="gift" aria-hidden="true">
-            <span class="gift-glow"></span>
-            <span class="gift-box">
-              <span class="gift-lid"><span class="gift-bow"></span></span>
-            </span>
-            <span class="gift-burst">
-              <i style="--x:-120px;--y:-110px">🦋</i><i style="--x:110px;--y:-120px">✨</i><i style="--x:-150px;--y:20px">🌸</i>
-              <i style="--x:150px;--y:30px">🦋</i><i style="--x:-40px;--y:-170px">⭐</i><i style="--x:60px;--y:-160px">🎂</i>
-            </span>
-          </span>
-        </button>
-        <p class="door-instruction">TAP THE GIFT TO OPEN</p>
-        <p class="door-date">10 JANUARY 2027 <span>✦</span> 6:00 PM ONWARDS</p>
-        <div class="welcome-finale" aria-hidden="true">
-          <span class="finale-halo"></span>
-          <span class="finale-balloon fb1">🎈</span><span class="finale-balloon fb2">🦋</span><span class="finale-balloon fb3">⭐</span><span class="finale-balloon fb4">🧸</span>
-          <p class="finale-kicker">✦ Introducing ✦</p>
-          <p class="finale-name" id="finale-name">Pahal's</p>
-          <span class="finale-line"></span>
-          <p class="finale-title" id="finale-title">1st Birthday</p>
-          <p class="finale-sub"><span>Sunday</span><i>✦</i><span>10 January 2027</span><i>✦</i><span>6:00 PM</span></p>
-        </div>
-        <p class="tap-note">made with love for Pahal's first birthday</p>
-      </div>
+/* butterflies */
+.bf{position:fixed;z-index:2;pointer-events:none;font-size:26px;bottom:-60px;animation:fly linear forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(60px,-25vh) rotate(10deg)}50%{transform:translate(-40px,-50vh) rotate(-8deg)}100%{transform:translate(30px,-110vh) rotate(6deg)}}
+.flap{display:inline-block;animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.7)}}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,#fff4e8,#f7cfe0 55%,#cbb6ee);transition:opacity .9s ease,transform 1.1s ease}
+#gate.open{opacity:0;transform:scale(1.15);pointer-events:none}
+#gate .small{letter-spacing:4px;text-transform:uppercase;font-size:.85rem;font-weight:600}
+#gate .big{font-family:'Great Vibes',cursive;font-style:normal;font-size:clamp(3rem,12vw,6.5rem);margin:8px 0;color:var(--plum);
+  animation:glow 2.5s ease-in-out infinite}
+#gate .tap{margin-top:30px;padding:14px 28px;border-radius:999px;background:var(--plum);color:#fff;font-weight:600;animation:pulse 1.6s infinite}
+#gate .wings{font-size:3rem;animation:bob 2s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 30px rgba(255,255,255,.9)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* door gate */
+.doorGate{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 55%,#fff3e6,#f4cbe0 55%,#c9b2ea);transition:opacity .8s ease 1.2s}
+.doorGate.open{opacity:0;pointer-events:none}
+.scene{position:relative;width:min(320px,80vw);height:min(480px,62vh);perspective:1200px}
+.arch{position:absolute;inset:0;border-radius:170px 170px 16px 16px;background:linear-gradient(180deg,#f6d98f,#d4a84e);box-shadow:0 24px 60px rgba(59,31,74,.35)}
+.doors{position:absolute;inset:14px;border-radius:158px 158px 10px 10px;overflow:hidden;background:#3b1f4a}
+.panel{position:absolute;top:0;bottom:0;width:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fbd6e8,#c9a2e6);transition:transform 1.2s cubic-bezier(.6,0,.3,1)}
+.panel.l{left:0;transform-origin:left center;border-right:2px solid #e9c46a}
+.panel.r{right:0;transform-origin:right center;background:linear-gradient(200deg,#fbd6e8,#b89be0)}
+.doorGate.open .panel.l{transform:rotateY(-105deg)}
+.doorGate.open .panel.r{transform:rotateY(105deg)}
+.pe{font-size:54px;filter:drop-shadow(0 6px 10px rgba(59,31,74,.3));animation:bob 2.4s ease-in-out infinite}
+.knob{position:absolute;top:52%;width:14px;height:14px;border-radius:50%;background:#f6d98f;box-shadow:0 0 10px rgba(255,255,255,.8)}
+.panel.l .knob{right:14px}.panel.r .knob{left:14px}
+.doorHint{font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.9rem;color:var(--plum);animation:pulse 1.6s infinite}
+
+/* candle wish + quote */
+.wc-wrap{height:210px;display:flex;align-items:flex-end;justify-content:center;margin-top:20px;cursor:pointer}
+.wc-wrap .candle{transform:scale(2.6);transform-origin:bottom center;cursor:pointer}
+.wishbox[hidden]{display:none}
+.quote{position:relative;max-width:640px;width:100%;padding:52px 34px 40px;border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,240,248,.92));border:2px solid var(--gold);box-shadow:0 24px 60px rgba(59,31,74,.14);font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.5}
+.quote small{display:block;margin-top:18px;font-family:'Quicksand',sans-serif;font-style:normal;color:var(--rose);font-weight:700}
+.qmark{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:4.5rem;color:var(--gold);background:#fff;padding:0 16px;font-family:Georgia,serif;line-height:1.1}
+.quote::after{content:"🦋";position:absolute;top:-16px;right:18px;font-size:2rem;animation:bob 2.4s ease-in-out infinite}
+
+/* hero polish */
+.hero .eyebrow{font-size:.9rem;letter-spacing:5px;color:var(--plum);opacity:.8}
+.hero .name{font-size:clamp(5.5rem,19vw,12.5rem);background:linear-gradient(120deg,#ff3d8b,#ffb3d1 35%,#e0b86a 60%,#ff3d8b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 0 rgba(59,31,74,.12)) drop-shadow(0 0 30px rgba(255,61,139,.25));animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both,hshine 6s linear infinite}
+@keyframes hshine{to{background-position:200% center}}
+.hero .big1{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,8vw,4.2rem);font-weight:400;color:var(--plum);margin-top:0}
+.hero .sub{font-size:1.2rem;font-weight:600;color:#7a4f70;max-width:480px;margin-left:auto;margin-right:auto}
+
+/* reference additions */
+.chapters{list-style:none;margin:30px auto 0;padding:0;width:min(640px,100%);text-align:left}
+.chapters li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1.5px dashed rgba(255,61,139,.3)}
+.chapters b{font-size:1.9rem;min-width:44px;line-height:1}
+.chapters h4{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:1.25rem}
+.chapters p{margin:0;opacity:.75;line-height:1.5}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;width:min(900px,100%);margin-top:30px}
+.flip{perspective:1000px;height:230px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.flip-in{position:relative;display:block;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 14px 30px rgba(59,31,74,.12)}
+.flip-f{background:linear-gradient(160deg,#fff,#fbe3f1)}
+.flip-b{background:linear-gradient(160deg,#efe4ff,#ffd9ec);transform:rotateY(180deg);line-height:1.45}
+.flip-f .big{font-size:2.6rem}
+.flip strong{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--plum)}
+.flip-f small{opacity:.7}
+.info-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.info-card{background:#fff;border-radius:24px;padding:26px;width:min(330px,100%);box-shadow:0 12px 28px rgba(59,31,74,.1)}
+.info-card h3{font-family:'Playfair Display',serif;margin:8px 0 6px}
+.info-card p{margin:0;opacity:.8;line-height:1.5}
+.map-frame{width:min(760px,100%);height:300px;border:0;border-radius:24px;margin-top:26px;box-shadow:0 16px 40px rgba(59,31,74,.14)}
+
+.hero .name{font-family:'Pinyon Script',cursive;font-weight:400}
+#whint{font-family:'Pinyon Script',cursive;font-size:2.4rem;opacity:1;color:var(--rose);animation:wpop .8s cubic-bezier(.3,1.5,.5,1) both}
+.map-card{width:min(760px,100%);background:#fff;border-radius:24px;overflow:hidden;margin-top:26px;box-shadow:0 16px 40px rgba(59,31,74,.14)}
+.map-svg{display:block;width:100%;height:auto}
+.map-addr{margin:0;padding:18px 22px;line-height:1.5}
+
+.count{gap:18px}
+.unit{width:138px;padding:24px 8px;border-radius:28px;background:linear-gradient(160deg,#ffffff,#fbe3f1 60%,#efe4ff);box-shadow:0 18px 36px rgba(255,61,139,.22),inset 0 0 0 2px rgba(255,255,255,.9);transition:transform .3s}
+.unit:hover{transform:translateY(-6px) rotate(-2deg)}
+.unit b{font-size:3.4rem;background:linear-gradient(180deg,#ff3d8b,#d9a84e);-webkit-background-clip:text;background-clip:text;color:transparent;animation:beat 1s ease-in-out infinite}
+.unit small{color:var(--plum);opacity:.8;font-weight:700;font-size:.78rem}
+@keyframes beat{50%{transform:scale(1.07)}}
+
+.info-card{background:linear-gradient(160deg,#fff,#fde4f1 55%,#ece2ff);border:2px solid #fff;border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 18px 40px rgba(255,61,139,.18);transition:transform .4s}
+.info-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.info-card .ic{display:inline-flex;width:70px;height:70px;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#ff3d8b,#d9a84e);font-size:2rem;box-shadow:0 10px 22px rgba(255,61,139,.3)}
+.info-card h3{font-size:1.6rem;color:var(--rose);margin:14px 0 8px}
+.info-card p{font-size:1.02rem}
+.ft{padding:40px 22px 100px}
+.ft-card{max-width:640px;margin:0 auto;border-radius:34px;padding:44px 28px;background:linear-gradient(135deg,#ff3d8b,#d9a84e 55%,#b98ad6);color:#fff;text-align:center;box-shadow:0 28px 56px rgba(255,61,139,.35);position:relative;overflow:hidden}
+.ft-badge{font-size:2.6rem;display:block;animation:bob 2.4s ease-in-out infinite}
+.ft-title{font-family:'Pinyon Script',cursive;font-size:3.2rem;margin:8px 0 4px;line-height:1.1}
+.ft-sub{margin:0;font-weight:600;letter-spacing:.5px}
+.ft-sign{margin:22px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem}
+
+
+.ft-cal{max-width:640px;margin:0 auto 26px;background:#fff;border-radius:30px;padding:34px 24px;text-align:center;box-shadow:0 18px 40px rgba(255,61,139,.18)}
+
+/* review polish */
+section:not(.hero)::before{content:"✦  🦋  ✦";display:block;margin-bottom:14px;letter-spacing:10px;color:var(--gold);opacity:.85;font-size:1rem}
+.frame{position:relative}
+.frame::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,214,235,.85);box-shadow:0 2px 6px rgba(0,0,0,.12);z-index:1}
+#progress::after{content:"🦋";position:absolute;right:-10px;top:-4px;font-size:20px}
+.bunting{position:absolute;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-around;pointer-events:none;z-index:2}
+.bunting::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(59,31,74,.25)}
+.bunting i{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--c);margin-top:10px;transform-origin:50% 0;animation:sway 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{50%{transform:rotate(7deg)}}
+.scroll-cue{margin-top:34px;letter-spacing:3px;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#9a7aa8;animation:bob 1.8s ease-in-out infinite}
+#spark{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff3d8b,#d9a84e);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 24px rgba(255,61,139,.4)}
+.ft-btn{margin-top:22px;padding:12px 26px;border-radius:999px;border:2px solid #fff;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+/* wishes */
+.wishbox{width:min(460px,100%);margin-top:26px;background:#fff;border-radius:26px;padding:22px;box-shadow:0 16px 40px rgba(59,31,74,.12);display:flex;flex-direction:column;gap:12px}
+.wishbox input,.wishbox textarea{font:inherit;padding:12px 16px;border-radius:14px;border:1.5px solid #f0d2e2;outline:none;background:#fffafd;color:var(--plum)}
+.wishbox input:focus,.wishbox textarea:focus{border-color:var(--rose)}
+.wishes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px;width:min(640px,100%)}
+.wcard{background:#fff;border-radius:18px;padding:14px 18px;max-width:280px;box-shadow:0 10px 24px rgba(59,31,74,.1);text-align:left;animation:wpop .6s cubic-bezier(.3,1.5,.5,1) both}
+.wcard b{font-family:'Great Vibes',cursive;font-weight:400;font-size:1.7rem;color:var(--rose);display:block;line-height:1.1}
+.wcard span{font-size:1rem;line-height:1.45}
+@keyframes wpop{from{opacity:0;transform:scale(.6) translateY(20px)}}
+
+/* hero */
+.hero{min-height:100vh;justify-content:center}
+.hero .name{font-family:'Great Vibes',cursive;font-style:normal;font-size:clamp(4.5rem,15vw,9.5rem);color:var(--rose);margin:0;line-height:1;
+  animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hero .big1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;margin-top:10px;animation:rise 1.4s .3s both}
+.hero .sub{margin-top:14px;font-size:1.1rem;opacity:.8;animation:rise 1.4s .6s both}
+.chip{display:inline-block;margin-top:24px;padding:10px 22px;border-radius:999px;background:#fff;box-shadow:0 8px 22px rgba(47,34,64,.12);font-weight:600;animation:rise 1.4s .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* photos */
+.photos{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.frame{background:#fff;padding:12px 12px 16px;border-radius:22px;box-shadow:0 16px 36px rgba(47,34,64,.14);width:250px;transform:rotate(-3deg);transition:transform .4s}
+.frame:nth-child(2){transform:rotate(3deg)}
+.frame:hover{transform:rotate(0) scale(1.04)}
+.frame img{width:100%;height:auto;border-radius:14px;display:block}
+.photos .frame{width:min(360px,86vw);padding:14px 14px 20px}
+.frame p{margin:12px 4px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;text-align:left}
+
+/* scratch */
+.scratch-wrap{position:relative;width:min(520px,92vw);height:150px;margin-top:28px;border-radius:20px;overflow:hidden;
+  background:#fff;box-shadow:0 16px 36px rgba(47,34,64,.15)}
+.scratch-wrap .reveal-date{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scratch-wrap .reveal-date b{font-family:'Playfair Display',serif;font-size:2rem;color:var(--plum)}
+.scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
+.scratch-wrap canvas.done{opacity:0;pointer-events:none}
+
+/* countdown */
+.count{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.unit{width:110px;padding:20px 8px;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(47,34,64,.1)}
+.unit b{display:block;font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--rose);font-variant-numeric:tabular-nums}
+.unit small{text-transform:uppercase;letter-spacing:2px;font-size:.72rem;opacity:.7}
+
+/* timeline (reference style) */
+.tl{width:min(760px,100%);margin-top:34px;text-align:left}
+.row{display:grid;grid-template-columns:150px 40px 1fr;align-items:start;padding:22px 0;border-bottom:1.5px dashed rgba(196,107,154,.35)}
+.row:last-child{border-bottom:0}
+.time{font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;color:var(--rose);text-align:right;padding-right:14px;padding-top:2px}
+.dot{width:26px;height:26px;border-radius:50%;background:rgba(196,107,154,.18);display:flex;align-items:center;justify-content:center;margin-top:4px}
+.dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--rose)}
+.info{padding-left:14px}
+.info h4{font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 0 6px}
+.info p{margin:0;opacity:.75;line-height:1.5}
+.row{opacity:0;transform:translateX(-30px);transition:all .8s ease}
+.row.in{opacity:1;transform:none}
+@media(max-width:560px){.row{grid-template-columns:1fr 26px}.time{grid-column:1/3;text-align:left;padding:0 0 6px}.dot{grid-row:2}.info{grid-column:2;grid-row:2;padding-left:10px}}
+
+/* calendar + venue */
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--plum);color:#fff;text-decoration:none;font-weight:600;
+  box-shadow:0 10px 24px rgba(47,34,64,.25);transition:transform .25s;border:0;font:inherit;cursor:pointer}
+.btn.alt{background:#fff;color:var(--plum)}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.venue{background:#fff;border-radius:28px;padding:32px 26px;max-width:520px;width:100%;margin-top:28px;box-shadow:0 18px 44px rgba(47,34,64,.12)}
+.venue h3{font-family:'Playfair Display',serif;font-size:1.7rem;margin:0 0 8px;color:var(--rose)}
+.venue p{margin:4px 0;line-height:1.55}
+
+footer{padding:70px 22px 110px}
+.thanks{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(2rem,6vw,3rem);color:var(--rose);margin-top:44px}
+#music{position:fixed;left:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:var(--plum);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 24px rgba(47,34,64,.3)}
+#music.off{opacity:.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);background:var(--plum);color:#fff;padding:14px 24px;border-radius:999px;transition:transform .5s cubic-bezier(.3,1.5,.5,1);z-index:70}
+.toast.show{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.row{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="fx"></canvas>
+
+<!-- TAP TO OPEN -->
+<div class="doorGate" id="doorGate">
+  <div class="scene">
+    <div class="arch"></div>
+    <div class="doors">
+      <div class="panel l"><span class="pe">🌸</span><i class="knob"></i></div>
+      <div class="panel r"><span class="pe">🦋</span><i class="knob"></i></div>
     </div>
+  </div>
+  <div class="doorHint">✦ Tap the door to open ✦</div>
+</div>
 
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Pahal is one, go to top">
-        <span class="wordmark-sun">✳</span>
-        <span>PAHAL <i>IS ONE</i></span>
-      </a>
-      <a class="header-pill" href="#details">The celebration <span aria-hidden="true">↓</span></a>
-    </header>
+<!-- HERO -->
+<section class="hero">
+  <div class="bunting" id="bunting" aria-hidden="true"></div>
+  <div class="eyebrow">A Fairy Tale Celebration</div>
+  <h1 class="name" style="margin-top:14px">Pahal</h1>
+  <div class="big1">turns ONE 👑🦋</div>
+  <p class="sub">Once upon a time, a little butterfly arrived and changed everything.</p>
+  <div class="scroll-cue">Scroll for the happy details ⌄</div>
+  
+</section>
 
-    <div class="bunting" aria-hidden="true"><i style="--c:#db79a8;--d:0.00s"></i><i style="--c:#efcd77;--d:1.83s"></i><i style="--c:#b5c9ed;--d:1.46s"></i><i style="--c:#b7d7d0;--d:1.09s"></i><i style="--c:#c4afe9;--d:0.72s"></i><i style="--c:#f5c6dc;--d:0.35s"></i><i style="--c:#db79a8;--d:2.18s"></i><i style="--c:#efcd77;--d:1.81s"></i><i style="--c:#b5c9ed;--d:1.44s"></i><i style="--c:#b7d7d0;--d:1.07s"></i><i style="--c:#c4afe9;--d:0.70s"></i><i style="--c:#f5c6dc;--d:0.33s"></i><i style="--c:#db79a8;--d:2.16s"></i><i style="--c:#efcd77;--d:1.79s"></i></div>
-    <main id="top">
-      <section class="hero-front section-shell" aria-labelledby="hero-title">
-        <div class="front-orbit" aria-hidden="true">
-          <div class="orbit-ring ring-a"><span>🦋</span><span>🧸</span><span>🌸</span></div>
-          <div class="orbit-ring ring-b"><span>⭐</span><span>🎈</span><span>🌙</span></div>
-          <svg class="front-balloon" viewBox="0 0 200 320">
-            <defs><radialGradient id="balloonGrad" cx="35%" cy="30%"><stop offset="0" stop-color="#fff4fa"></stop><stop offset=".5" stop-color="#f5a7c9"></stop><stop offset="1" stop-color="#a388dc"></stop></radialGradient></defs>
-            <path d="M100 250 Q85 280 105 300 T100 320" fill="none" stroke="#d8c3e4" stroke-width="2"></path>
-            <path d="M100 250 l-10 14 h20z" fill="#a388dc"></path>
-            <ellipse cx="100" cy="130" rx="85" ry="118" fill="url(#balloonGrad)"></ellipse>
-            <ellipse cx="68" cy="80" rx="16" ry="30" fill="#fff" opacity=".5" transform="rotate(25 68 80)"></ellipse>
-            <text x="100" y="150" text-anchor="middle" font-size="62">🦋</text>
-          </svg>
-        </div>
-        <p class="front-kicker reveal">Our tiny butterfly is turning</p>
-        <h1 id="hero-title" class="front-title reveal"><span class="front-name">Pahal's</span><span class="front-first">1<sup>st</sup> Birthday</span></h1>
-        <p class="front-script reveal">Come celebrate our little star</p>
-        <p class="front-tagline reveal">One year of tiny toes, belly laughs and bedtime stories</p>
-        <a class="scroll-cue-front" href="#little-note" aria-label="Scroll down"></a>
-      </section>
+<!-- PHOTOS (placeholders) -->
+<section>
+  <div class="eyebrow rv">Our little story</div>
+  <h2 class="rv">A year of <em>tiny wings</em>, a lifetime of love.</h2>
+  <p class="lead rv">Some of our favorite people, gathered in one fairytale.</p>
+  <div class="photos rv">
+    <div class="frame">
+      <img src="/_blob/7a578cb6c77feac6aa0b6e949bdf44ca" alt="Pahal, our little butterfly">
+      <p>Pahal, our little butterfly</p>
+    </div>
+    <div class="frame">
+      <img src="/_blob/ab2ddd520613ee906c7b6372f826e82a" alt="Surrounded by love">
+      <p>Surrounded by love</p>
+    </div>
+  </div>
+</section>
 
-      <section class="note-section section-shell" id="little-note">
-        <div class="note-card reveal">
-          <div class="note-scribble" aria-hidden="true">✳</div>
-          <p class="eyebrow">A little pixie dust, a lot of love</p>
-          <h2 id="note-title">A magical day for<br /><em>our favorite little one.</em></h2>
-          <p class="note-body">Our little star is turning one! Come flutter into a storybook evening filled with butterflies, birthday cake, happy hugs and wishes come true. We'd love to celebrate with you.</p>
-          <div class="note-signature">With love, <span>Pahal's family</span></div>
-          <span class="note-heart" aria-hidden="true">♥</span>
-        </div>
-      </section>
+<!-- MORE PHOTOS -->
+<section>
+  <div class="eyebrow rv">Pahal in pictures</div>
+  <h2 class="rv">Little <em>adventures</em></h2>
+  <div class="photos rv">
+    <div class="frame"><img src="/_blob/40d4827b94adf4dbcadcbfb99f8dd508" alt="Pahal riding a red car"><p>Ready for the road</p></div>
+    <div class="frame"><img src="/_blob/a31fdadcf2f26b5ddeccfd6bff0f9183" alt="Pahal with Mom and Dad"><p>Our three favourite people</p></div>
+  </div>
+</section>
 
-      <section class="memories-section section-shell" id="memories" aria-labelledby="memories-title">
-        <div class="memories-heading reveal">
-          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> Our little story</p>
-          <h2 id="memories-title">A year of tiny wings,<br /><em>a lifetime of love.</em></h2>
-          <p>Some of our favorite people, gathered in one fairytale.</p>
-        </div>
-        <div class="photo-grid">
-          <figure class="memory-card memory-baby reveal">
-            <div class="memory-image"><img src="assets/pahal-placeholder.jpg" alt="Illustrated placeholder baby portrait; replace with Pahal's photo" loading="lazy" /></div>
-            <figcaption><span>Pahal, our little butterfly</span><i aria-hidden="true">✦</i></figcaption>
-            <span class="photo-note">PLACEHOLDER ART</span>
-          </figure>
-          <figure class="memory-card memory-family reveal">
-            <div class="memory-image"><img src="assets/family-placeholder.jpg" alt="Illustrated placeholder family portrait; replace with your family photo" loading="lazy" /></div>
-            <figcaption><span>Surrounded by love</span><i aria-hidden="true">✧</i></figcaption>
-            <span class="photo-note">PLACEHOLDER ART</span>
-          </figure>
-        </div>
-      </section>
+<!-- JOURNEY -->
+<section>
+  <div class="eyebrow rv">A year in fairytales</div>
+  <h2 class="rv">Pahal's <em>first year</em></h2>
+  <ol class="chapters rv">
+    <li><b>🌷</b><div><h4>The day a butterfly arrived</h4><p>The start of the greatest story our family has ever told.</p></div></li>
+    <li><b>😊</b><div><h4>First smiles and giggles</h4><p>Every little laugh turned into a moment we will never forget.</p></div></li>
+    <li><b>👣</b><div><h4>First wobbly steps</h4><p>From tiny toes to brave little steps across the room.</p></div></li>
+    <li><b>🎉</b><div><h4>One whole year!</h4><p>Come and celebrate every chapter with us.</p></div></li>
+  </ol>
+</section>
 
-      <section class="journey-section section-shell" id="journey" aria-labelledby="journey-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> A year in fairytales</p>
-          <h2 id="journey-title">Pahal's <em>first year</em></h2>
-          <p>A few chapters from the story so far.</p>
-        </div>
-        <ol class="journey-track">
-          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">🌷</span><div><p class="detail-label">CHAPTER ONE</p><h3>The day a butterfly arrived</h3><p>The start of the greatest story our family has ever told.</p></div></li>
-          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">😊</span><div><p class="detail-label">CHAPTER TWO</p><h3>First smiles and giggles</h3><p>Every little laugh turned into a moment we will never forget.</p></div></li>
-          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">👣</span><div><p class="detail-label">CHAPTER THREE</p><h3>First wobbly steps</h3><p>From tiny toes to brave little steps across the room.</p></div></li>
-          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">🎉</span><div><p class="detail-label">CHAPTER FOUR</p><h3>One whole year!</h3><p>Come and celebrate every chapter with us.</p></div></li>
-        </ol>
-      </section>
+<!-- SURPRISES -->
+<section>
+  <div class="eyebrow rv">What to expect</div>
+  <h2 class="rv">Three little <em>surprises</em></h2>
+  <p class="lead rv">Tap a card to flip it over.</p>
+  <div class="flip-grid rv">
+    <button class="flip" type="button"><span class="flip-in"><span class="flip-f"><span class="big">🦋</span><strong>Butterfly Garden</strong><small>Tap to peek inside</small></span><span class="flip-b"><strong>Flutter &amp; Fun</strong><span>Butterfly wings, face painting and a glitter corner for every little guest.</span></span></span></button>
+    <button class="flip" type="button"><span class="flip-in"><span class="flip-f"><span class="big">🎂</span><strong>The Royal Cake</strong><small>Tap to peek inside</small></span><span class="flip-b"><strong>Make a Wish</strong><span>All of us will sing, and Pahal gets the first (very messy) slice of cake.</span></span></span></button>
+    <button class="flip" type="button"><span class="flip-in"><span class="flip-f"><span class="big">🦋</span><strong>Tattoo Artist</strong><small>Tap to peek inside</small></span><span class="flip-b"><strong>Temporary Tattoos</strong><span>Butterfly and star tattoos for every little guest, drawn with love all evening.</span></span></span></button>
+  </div>
+</section>
 
-      <section class="highlights-section section-shell" aria-labelledby="highlights-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> What to expect</p>
-          <h2 id="highlights-title">Three little <em>surprises</em></h2>
-          <p>Tap a card to flip it over.</p>
-        </div>
-        <div class="flip-grid">
-          <button class="flip-card reveal" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-face flip-front"><span class="flip-emoji" aria-hidden="true">🦋</span><strong>Butterfly Garden</strong><small>Tap to peek inside</small></span>
-              <span class="flip-face flip-back"><strong>Flutter &amp; Fun</strong><small>Butterfly wings, face painting and a glitter corner for every little guest.</small></span>
-            </span>
-          </button>
-          <button class="flip-card reveal" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-face flip-front"><span class="flip-emoji" aria-hidden="true">🎂</span><strong>The Royal Cake</strong><small>Tap to peek inside</small></span>
-              <span class="flip-face flip-back"><strong>Make a Wish</strong><small>All of us will sing, and Pahal gets the first (very messy) slice of cake.</small></span>
-            </span>
-          </button>
-          <button class="flip-card reveal" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-face flip-front"><span class="flip-emoji" aria-hidden="true">📖</span><strong>Storybook Corner</strong><small>Tap to peek inside</small></span>
-              <span class="flip-face flip-back"><strong>Once Upon a Time</strong><small>A cosy corner with picture books and bedtime stories, read aloud all evening.</small></span>
-            </span>
-          </button>
-        </div>
-      </section>
+<!-- SCRATCH -->
+<section>
+  <div class="eyebrow rv">Special reveal</div>
+  <h2 class="rv">Scratch to find the <em>date</em></h2>
+  <div class="scratch-wrap rv">
+    <div class="reveal-date"><small>The big day is</small><b>10 January 2027</b><small style="margin-top:6px;font-size:1.05rem;color:var(--rose);font-weight:700">from 6:10 PM</small></div>
+    <canvas id="scr" width="520" height="150"></canvas>
+  </div>
+</section>
 
-      <section class="schedule-section section-shell" id="schedule" aria-labelledby="schedule-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> The evening plan</p>
-          <h2 id="schedule-title">How the <em>fairytale</em> unfolds</h2>
-          <p>Timings are a guide and may shift a little on the night.</p>
-        </div>
-        <div class="schedule-list">
-          <div class="schedule-item reveal"><time>6:00 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>Welcome to the royal ball</h3><p>Arrive, find your table and say hello to Pahal.</p></div></div>
-          <div class="schedule-item reveal"><time>6:45 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>Storybook reading</h3><p>Gather around for a bedtime story under the butterflies.</p></div></div>
-          <div class="schedule-item reveal"><time>7:30 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>The royal cake</h3><p>Candles, a birthday song and the very first slice.</p></div></div>
-          <div class="schedule-item reveal"><time>8:00 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>Dinner, dancing &amp; photos</h3><p>Stay as long as the magic lasts.</p></div></div>
-        </div>
-      </section>
+<!-- COUNTDOWN -->
+<section>
+  <div class="eyebrow rv">Counting down</div>
+  <div class="count rv">
+    <div class="unit"><b id="d">--</b><small>Days</small></div>
+    <div class="unit"><b id="h">--</b><small>Hours</small></div>
+    <div class="unit"><b id="m">--</b><small>Minutes</small></div>
+    <div class="unit"><b id="s">--</b><small>Seconds</small></div>
+  </div>
+</section>
 
-      <section class="details-section section-shell" id="details" aria-labelledby="details-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> Your storybook invitation</p>
-          <h2 id="details-title">Save the date,<br /><em>the fairytale awaits.</em></h2>
-          <p>We can't wait to celebrate Pahal's first birthday with you.</p>
-        </div>
-        <div class="scratch-area date-reveal-card reveal" id="scratch-area">
-          <div class="scratch-reveal date-reveal-copy">
-            <p class="detail-label">THE BIG DAY</p>
-            <h3 id="event-date">Sunday, 10 January 2027</h3>
-            <p class="detail-sub" id="event-date-note">A day sprinkled with birthday magic</p>
-            <span class="date-reveal-flower" aria-hidden="true">✧</span>
-          </div>
-          <canvas class="scratch-canvas" id="scratch-canvas" role="button" tabindex="0" aria-label="Scratch to reveal the party date"></canvas>
-        </div>
-        <div class="calendar-card reveal">
-          <div class="calendar-emblem" aria-hidden="true"><strong>10</strong><span>JAN</span></div>
-          <div class="calendar-copy">
-            <p class="detail-label">KEEP A LITTLE MAGIC ON YOUR CALENDAR</p>
-            <p>Save Pahal's big day so you can celebrate with us.</p>
-          </div>
-          <a class="calendar-button" id="calendar-link" href="#details" target="_blank" rel="noreferrer">Add to Calendar <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="detail-grid">
-          <article class="detail-card detail-time reveal">
-            <div class="detail-icon icon-time"><span>◷</span></div>
-            <p class="detail-label">THE TIME</p>
-            <h3 id="event-time">6:00 PM onwards</h3>
-            <p class="detail-sub">The royal ball begins at six</p>
-          </article>
-          <article class="detail-card detail-place reveal">
-            <div class="detail-icon icon-place"><span>⌖</span></div>
-            <p class="detail-label">THE PLACE</p>
-            <h3 id="venue-name">Seasons 24 Banquets, Dhanori</h3>
-            <p class="detail-sub" id="venue-address">9th Floor, Triaa, Vasantam City Center, Dhanori Rd, Siddartha Nagar, Dhanori, Pune, Maharashtra 411015</p>
-          </article>
-        </div>
-        <div class="map-card reveal" id="map-card">
-          <div class="map-copy">
-            <p class="detail-label">FIND YOUR WAY TO THE FAIRYTALE</p>
-            <h3>Meet us at the castle...<br /><em>well, almost.</em></h3>
-            <p>Seasons 24 Banquets, Dhanori<br />9th Floor, Triaa, Vasantam City Center<br />Dhanori Rd, Pune 411015</p>
-            <a class="button button-dark map-directions" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Seasons+24+Banquets%2C+Dhanori%2C+Pune" target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
-          </div>
-          <iframe id="map-embed" title="Map to Seasons 24 Banquets, Dhanori" src="https://maps.google.com/maps?q=Seasons+24+Banquets,+Dhanori,+Pune,+Maharashtra+411015&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <div class="countdown-card reveal" id="countdown-card">
-          <div class="countdown-copy">
-            <span class="countdown-sun" aria-hidden="true">✧</span>
-            <div><p class="detail-label">THE FAIRYTALE BEGINS IN</p><p class="countdown-caption" id="countdown-caption">Counting down to Pahal's big day.</p></div>
-          </div>
-          <div class="countdown" id="countdown" hidden aria-live="polite">
-            <div><strong id="days">00</strong><span>days</span></div><i>:</i>
-            <div><strong id="hours">00</strong><span>hours</span></div><i>:</i>
-            <div><strong id="minutes">00</strong><span>mins</span></div><i>:</i>
-            <div><strong id="seconds">00</strong><span>secs</span></div>
-          </div>
-        </div>
-      </section>
+<!-- TIMELINE -->
+<section>
+  <div class="eyebrow rv">The evening plan</div>
+  <h2 class="rv">How the <em>fairytale</em> unfolds</h2>
+  <p class="lead rv">Timings are a guide and may shift a little on the night.</p>
+  <div class="tl">
+    <div class="row"><div class="time">6:10 PM</div><div class="dot"></div><div class="info"><h4>Party started 🎉</h4><p>Arrive, find your table and say hello to Pahal.</p></div></div>
+    <div class="row"><div class="time">6:45 PM</div><div class="dot"></div><div class="info"><h4>Storybook reading</h4><p>Gather around for a bedtime story under the butterflies.</p></div></div>
+    <div class="row"><div class="time">7:30 PM</div><div class="dot"></div><div class="info"><h4>The royal cake</h4><p>Candles, a birthday song and the very first slice.</p></div></div>
+    <div class="row"><div class="time">8:00 PM</div><div class="dot"></div><div class="info"><h4>Dinner, dancing &amp; photos</h4><p>Stay as long as the magic lasts.</p></div></div>
+  </div>
+</section>
 
-      <section class="gifts-section section-shell" id="gifts" aria-label="Dress code and gifts">
-        <div class="gift-cards">
-          <article class="info-card info-dress reveal"><span class="info-icon" aria-hidden="true">👗</span><p class="detail-label">DRESS CODE</p><h3>Pastel fairytale</h3><p>Soft lilacs, blush pinks and butterfly blues, or come as your favourite storybook character.</p></article>
-          <article class="info-card info-gift reveal"><span class="info-icon" aria-hidden="true">🎁</span><p class="detail-label">GIFTS</p><h3>Your presence is the gift</h3><p>If you'd still like to bring something, a book for Pahal's bookshelf would be treasured.</p></article>
-        </div>
-      </section>
+<!-- WISH -->
+<section>
+  <div class="eyebrow rv">Blessings &amp; wishes</div>
+  <h2 class="rv">Make a <em>wish</em> for Pahal</h2>
+  <p class="lead rv">Close your eyes, blow out the candle and make a wish for our little butterfly.</p>
+  <div class="wc-wrap rv" onclick="blowCandle()"><div class="candle" id="wcandle"><div class="flame"></div></div></div>
+  <p class="hint" id="whint">Tap the candle to blow it out and make a wish 💫</p>
+  <button class="btn" id="blowBtn" style="margin-top:14px" onclick="blowCandle()">Blow out the candle 💨</button>
+  
+</section>
 
-      <section class="rsvp-section section-shell" id="rsvp">
-        <div class="rsvp-card reveal">
-          <div class="rsvp-stamp" aria-hidden="true"><span>YOU<br />MAKE<br />IT MAGIC</span><i>✦</i></div>
-          <div class="rsvp-copy">
-            <p class="eyebrow">A final little wish</p>
-            <h2>Will you join<br /><em>our fairytale?</em></h2>
-            <p>We hope you can be part of Pahal's first birthday story. Kindly let us know if you'll be there.</p>
-            <a class="button button-dark" id="rsvp-link" href="#rsvp" hidden>Count me in <span aria-hidden="true">↗</span></a>
-            <span class="rsvp-pending" id="rsvp-pending">RSVP: please share your reply with the family</span>
-          </div>
-          <div class="rsvp-spark" aria-hidden="true">✺</div>
-        </div>
-      </section>
 
-      <footer class="site-footer">
-        <div class="footer-sun" aria-hidden="true">✳</div>
-        <p>Made with <span>♥</span> for our little fairytale</p>
-        <strong>PAHAL IS ONE</strong>
-      </footer>
-    </main>
-    <button class="sound-button" id="sound-button" type="button" aria-label="Turn birthday music on" aria-pressed="false" title="Turn birthday music on"><span aria-hidden="true">♪</span></button>
-    <button class="sparkle-button" id="sparkle-button" type="button" aria-label="Make it sparkle" title="Make it sparkle"><span>✦</span></button>
-    <script src="script.js"></script>
-  </body>
+
+<!-- DRESS & GIFTS -->
+<section>
+  <div class="eyebrow rv">Dress code &amp; gifts</div>
+  <h2 class="rv">Dress up for the <em>fairytale</em></h2>
+  <div class="frame rv" style="width:min(420px,90vw);margin:26px 0 30px;transform:rotate(-2deg)"><img src="/_blob/40d4827b94adf4dbcadcbfb99f8dd508" alt="Pahal in the red car"><p>Ready for the road</p></div>
+  <div class="info-row rv">
+    <article class="info-card"><span class="ic">👗</span><h3>Pastel fairytale</h3><p>Soft lilacs, blush pinks and butterfly blues, or come as your favourite storybook character.</p></article>
+    <article class="info-card"><span class="ic">🎁</span><h3>Your presence is the gift</h3><p>If you'd still like to bring something, a book for Pahal's bookshelf would be treasured.</p></article>
+  </div>
+</section>
+
+
+
+<!-- VENUE -->
+<section>
+  <div class="eyebrow rv">Find your way</div>
+  <h2 class="rv">Meet us at the <em>castle,</em> well, almost.</h2>
+  <div class="map-card rv"><svg class="map-svg" viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#f6e9ff"/><path d="M0 160 Q100 118 200 146 T400 128" stroke="#fff" stroke-width="16" fill="none"/><path d="M70 0 L120 220" stroke="#fff" stroke-width="11"/><path d="M270 0 L310 220" stroke="#fff" stroke-width="11"/><rect x="150" y="30" width="90" height="56" rx="12" fill="#fbdcea"/><path d="M200 118 C180 92 172 80 172 68 A28 28 0 1 1 228 68 C228 80 220 92 200 118Z" fill="#ff3d8b"/><circle cx="200" cy="68" r="9" fill="#fff"/></svg><p class="map-addr"><strong>Seasons 24 Banquets</strong><br>9th Floor, Triaa, Vasantam City Center, Dhanori Rd, Dhanori, Pune 411015</p></div>
+  <a class="btn" style="margin-top:20px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Seasons+24+Banquets+Dhanori+Pune">Get directions 📍</a>
+</section>
+
+<footer class="ft"><div class="ft-cal rv"><div class="eyebrow rv">Save the date</div>
+  <h2 class="rv">Add it to your <em>calendar</em></h2>
+  <div class="btns rv"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pahal%27s+1st+Birthday&amp;dates=20270110T181000/20270110T210000&amp;ctz=Asia/Kolkata&amp;details=Party+starts+at+6:10+PM&amp;location=Seasons+24+Banquets,+Dhanori,+Pune">Add to Google Calendar 📅</a></div>
+  </div><div class="ft-card rv"><span class="ft-badge">🦋</span><p class="ft-title">Pahal turns ONE</p><p class="ft-sub">Sunday · 10 January 2027 · from 6:10 PM</p><p class="ft-sign">With love, Nishant &amp; Himanshi</p><button class="ft-btn" onclick="burst(innerWidth/2,innerHeight*.5,260)">Tap for a surprise 🎉</button></div></footer>
+
+<button id="music" title="Music">♫</button>
+<button id="spark" title="Make it sparkle" onclick="burst(innerWidth/2,innerHeight*.5,200)">✦</button>
+<div class="toast" id="toast">Yay! See you on 10 January 🦋</div>
+
+<script>
+/* ---------- confetti ---------- */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,parts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',resize);resize();
+const COLS=['#c46b9a','#e0b86a','#9b7fd0','#f7dbe8','#ece2f8','#ffffff'];
+function burst(x=W/2,y=H/2,n=120){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*9+3;
+  parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:Math.random()*6+4,c:COLS[i%COLS.length],rot:Math.random()*6,vr:(Math.random()-.5)*.3,life:1,d:.01,sq:Math.random()<.5})}}
+(function loop(){cx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life>0&&p.y<H+40);
+  for(const p of parts){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=p.d;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.max(p.life,0);cx.fillStyle=p.c;
+    if(p.sq)cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{cx.beginPath();cx.arc(0,0,p.r/2.4,0,6.28);cx.fill()}cx.restore()}
+  requestAnimationFrame(loop)})();
+
+/* ---------- background music (generated, no file needed) ---------- */
+let ac,mg,timer,step=0,musicOn=true;
+const notes=[659,784,880,1047,880,784,698,784,880,698,659,587,659,784,698,523];
+function note(){const t=ac.currentTime,o=ac.createOscillator(),e=ac.createGain();
+  o.type='sine';o.frequency.value=notes[step++%notes.length];
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.5,t+.05);e.gain.exponentialRampToValueAtTime(.001,t+.5);
+  o.connect(e).connect(mg);o.start(t);o.stop(t+.55)}
+function startMusic(){if(timer)return;ac=new(window.AudioContext||window.webkitAudioContext)();
+  mg=ac.createGain();mg.gain.value=.12;mg.connect(ac.destination);note();timer=setInterval(note,360)}
+const musicBtn=document.getElementById('music');
+musicBtn.addEventListener('click',()=>{musicOn=!musicOn;if(mg)mg.gain.value=musicOn?.12:0;musicBtn.classList.toggle('off',!musicOn);
+  if(!timer)startMusic()});
+
+/* ---------- tap to open ---------- */
+document.getElementById('doorGate').addEventListener('click',e=>{if(e.currentTarget.classList.contains('open'))return;
+  const g=e.currentTarget;g.classList.add('open');startMusic();burst(W/2,H*.45,160);
+  setTimeout(()=>g.remove(),2100);
+});
+
+/* ---------- butterflies ---------- */
+setInterval(()=>{const b=document.createElement('div');b.className='bf';
+  b.innerHTML='<span class="flap">🦋</span>';b.style.left=(Math.random()*90)+'vw';
+  b.style.animationDuration=(9+Math.random()*6)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),16000)},1600);
+
+/* fairy, barbie and butterfly background */
+const bgIcons=['🦋','🧚','👑','💖','🌸','✨','🩷','🎀'];
+setInterval(()=>{const f=document.createElement('div');f.className='bf';f.textContent=bgIcons[(Math.random()*bgIcons.length)|0];
+  f.style.left=(Math.random()*96)+'vw';f.style.fontSize=(18+Math.random()*22)+'px';f.style.animationDuration=(12+Math.random()*8)+'s';
+  f.style.opacity=.5+Math.random()*.4;document.body.appendChild(f);setTimeout(()=>f.remove(),22000)},900);
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv,.row').forEach(el=>io.observe(el));
+
+/* ---------- scroll progress + milestone bursts ---------- */
+const fired=new Set();
+addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  document.getElementById('progress').style.width=(p*100)+'%';
+  [.3,.6,.9].forEach(m=>{if(p>=m&&!fired.has(m)){fired.add(m);burst(Math.random()*W,H*.5,90)}});
+},{passive:true});
+
+/* ---------- scratch card ---------- */
+const sc=document.getElementById('scr'),sx=sc.getContext('2d');
+const grad=sx.createLinearGradient(0,0,520,150);grad.addColorStop(0,'#f2c4dc');grad.addColorStop(.5,'#e8c27e');grad.addColorStop(1,'#b98ad6');
+sx.fillStyle=grad;sx.fillRect(0,0,520,150);
+sx.fillStyle='#2f2240';sx.font='700 20px Quicksand';sx.textAlign='center';sx.fillText('✨ Scratch here ✨',260,80);
+sx.globalCompositeOperation='destination-out';
+let drawing=false,checks=0,revealed=false;
+function pos(e){const r=sc.getBoundingClientRect();return[(e.clientX-r.left)*sc.width/r.width,(e.clientY-r.top)*sc.height/r.height]}
+function scratch(e){if(!drawing||revealed)return;const[x,y]=pos(e);sx.beginPath();sx.arc(x,y,20,0,6.28);sx.fill();
+  if(++checks%15===0){const d=sx.getImageData(0,0,sc.width,sc.height).data;let clear=0;
+    for(let i=3;i<d.length;i+=16)if(d[i]<128)clear++;
+    if(clear/(d.length/16)>.45){revealed=true;sc.classList.add('done');burst(W/2,H/2,140)}}}
+sc.addEventListener('pointerdown',e=>{drawing=true;scratch(e)});
+sc.addEventListener('pointermove',scratch);
+addEventListener('pointerup',()=>drawing=false);
+
+/* ---------- countdown ---------- */
+const target=new Date(2027,0,10,0,0,0),pad=n=>String(n).padStart(2,'0');
+function tick(){let diff=Math.max(0,target-new Date());const d=Math.floor(diff/86400000);diff%=86400000;
+  const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);diff%=60000;
+  document.getElementById('d').textContent=d;document.getElementById('h').textContent=pad(h);
+  document.getElementById('m').textContent=pad(m);document.getElementById('s').textContent=pad(Math.floor(diff/1000))}
+tick();setInterval(tick,1000);
+
+/* wish candle */
+function blowCandle(){
+  const c=document.getElementById('wcandle');if(c.classList.contains('out'))return;
+  c.classList.add('out');document.getElementById('blowBtn').style.display='none';const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,60);
+  document.getElementById('whint').textContent='Happy Birthday, Pahal! 🎂';
+  }
+
+/* flip cards */
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+
+
+/* bunting flags and sparkle trail */
+const bun=document.getElementById('bunting'),bc=['#ff3d8b','#e0b86a','#b98ad6','#7fe3c4','#7ec8ff','#ffb3d1'];
+for(let i=0;i<16;i++){const f=document.createElement('i');f.style.setProperty('--c',bc[i%bc.length]);f.style.setProperty('--d',(i*.18)+'s');bun.appendChild(f)}
+let lastT=0;
+addEventListener('pointermove',e=>{const t=performance.now();if(t-lastT<45)return;lastT=t;
+  const q=makePart(e.clientX,e.clientY,(Math.random()-.5)*1.5,(Math.random()-.5)*1.5-.5,.04);q.r=5;parts.push(q)},{passive:true});
+</script>
+</body>
 </html>

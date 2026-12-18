@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f2ff" />
+    <meta name="description" content="A fairytale invitation to celebrate Pahal's first birthday." />
+    <title>Pahal Is One! · A Fairytale Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Great+Vibes&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="sky-front" aria-hidden="true"><span class="sky-aurora sky-a1"></span><span class="sky-aurora sky-a2"></span><span class="sky-stars"></span><span class="sky-moon"></span></div>
+    <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+    <div class="welcome" id="welcome" role="dialog" aria-label="Open Pahal's birthday invitation">
+      <div class="welcome-sparkle sparkle-a">✦</div>
+      <div class="welcome-sparkle sparkle-b">✧</div>
+      <div class="welcome-content">
+        <span class="butterfly welcome-butterfly welcome-butterfly-one" aria-hidden="true"><span></span></span>
+        <span class="butterfly welcome-butterfly welcome-butterfly-two" aria-hidden="true"><span></span></span>
+        <span class="butterfly welcome-butterfly welcome-butterfly-three" aria-hidden="true"><span></span></span>
+        <p class="welcome-kicker">Something magical is waiting <span aria-hidden="true">✨</span></p>
+        <p class="welcome-name">Pahal's</p>
+        <p class="welcome-title"><span class="welcome-one">1</span><sup>st</sup> Birthday</p>
+        <button class="gift-button" id="open-invite" type="button" aria-label="Tap the gift to open Pahal's first birthday invitation">
+          <span class="gift" aria-hidden="true">
+            <span class="gift-glow"></span>
+            <span class="gift-box">
+              <span class="gift-lid"><span class="gift-bow"></span></span>
+            </span>
+            <span class="gift-burst">
+              <i style="--x:-120px;--y:-110px">🦋</i><i style="--x:110px;--y:-120px">✨</i><i style="--x:-150px;--y:20px">🌸</i>
+              <i style="--x:150px;--y:30px">🦋</i><i style="--x:-40px;--y:-170px">⭐</i><i style="--x:60px;--y:-160px">🎂</i>
+            </span>
+          </span>
+        </button>
+        <p class="door-instruction">TAP THE GIFT TO OPEN</p>
+        <p class="door-date">10 JANUARY 2027 <span>✦</span> 6:00 PM ONWARDS</p>
+        <div class="welcome-finale" aria-hidden="true">
+          <span class="finale-halo"></span>
+          <span class="finale-balloon fb1">🎈</span><span class="finale-balloon fb2">🦋</span><span class="finale-balloon fb3">⭐</span><span class="finale-balloon fb4">🧸</span>
+          <p class="finale-kicker">✦ Introducing ✦</p>
+          <p class="finale-name" id="finale-name">Pahal's</p>
+          <span class="finale-line"></span>
+          <p class="finale-title" id="finale-title">1st Birthday</p>
+          <p class="finale-sub"><span>Sunday</span><i>✦</i><span>10 January 2027</span><i>✦</i><span>6:00 PM</span></p>
+        </div>
+        <p class="tap-note">made with love for Pahal's first birthday</p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Pahal is one, go to top">
+        <span class="wordmark-sun">✳</span>
+        <span>PAHAL <i>IS ONE</i></span>
+      </a>
+      <a class="header-pill" href="#details">The celebration <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <div class="bunting" aria-hidden="true"><i style="--c:#db79a8;--d:0.00s"></i><i style="--c:#efcd77;--d:1.83s"></i><i style="--c:#b5c9ed;--d:1.46s"></i><i style="--c:#b7d7d0;--d:1.09s"></i><i style="--c:#c4afe9;--d:0.72s"></i><i style="--c:#f5c6dc;--d:0.35s"></i><i style="--c:#db79a8;--d:2.18s"></i><i style="--c:#efcd77;--d:1.81s"></i><i style="--c:#b5c9ed;--d:1.44s"></i><i style="--c:#b7d7d0;--d:1.07s"></i><i style="--c:#c4afe9;--d:0.70s"></i><i style="--c:#f5c6dc;--d:0.33s"></i><i style="--c:#db79a8;--d:2.16s"></i><i style="--c:#efcd77;--d:1.79s"></i></div>
+    <main id="top">
+      <section class="hero-front section-shell" aria-labelledby="hero-title">
+        <div class="front-orbit" aria-hidden="true">
+          <div class="orbit-ring ring-a"><span>🦋</span><span>🧸</span><span>🌸</span></div>
+          <div class="orbit-ring ring-b"><span>⭐</span><span>🎈</span><span>🌙</span></div>
+          <svg class="front-balloon" viewBox="0 0 200 320">
+            <defs><radialGradient id="balloonGrad" cx="35%" cy="30%"><stop offset="0" stop-color="#fff4fa"></stop><stop offset=".5" stop-color="#f5a7c9"></stop><stop offset="1" stop-color="#a388dc"></stop></radialGradient></defs>
+            <path d="M100 250 Q85 280 105 300 T100 320" fill="none" stroke="#d8c3e4" stroke-width="2"></path>
+            <path d="M100 250 l-10 14 h20z" fill="#a388dc"></path>
+            <ellipse cx="100" cy="130" rx="85" ry="118" fill="url(#balloonGrad)"></ellipse>
+            <ellipse cx="68" cy="80" rx="16" ry="30" fill="#fff" opacity=".5" transform="rotate(25 68 80)"></ellipse>
+            <text x="100" y="150" text-anchor="middle" font-size="62">🦋</text>
+          </svg>
+        </div>
+        <p class="front-kicker reveal">Our tiny butterfly is turning</p>
+        <h1 id="hero-title" class="front-title reveal"><span class="front-name">Pahal's</span><span class="front-first">1<sup>st</sup> Birthday</span></h1>
+        <p class="front-script reveal">Come celebrate our little star</p>
+        <p class="front-tagline reveal">One year of tiny toes, belly laughs and bedtime stories</p>
+        <a class="scroll-cue-front" href="#little-note" aria-label="Scroll down"></a>
+      </section>
+
+      <section class="note-section section-shell" id="little-note">
+        <div class="note-card reveal">
+          <div class="note-scribble" aria-hidden="true">✳</div>
+          <p class="eyebrow">A little pixie dust, a lot of love</p>
+          <h2 id="note-title">A magical day for<br /><em>our favorite little one.</em></h2>
+          <p class="note-body">Our little star is turning one! Come flutter into a storybook evening filled with butterflies, birthday cake, happy hugs and wishes come true. We'd love to celebrate with you.</p>
+          <div class="note-signature">With love, <span>Pahal's family</span></div>
+          <span class="note-heart" aria-hidden="true">♥</span>
+        </div>
+      </section>
+
+      <section class="memories-section section-shell" id="memories" aria-labelledby="memories-title">
+        <div class="memories-heading reveal">
+          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> Our little story</p>
+          <h2 id="memories-title">A year of tiny wings,<br /><em>a lifetime of love.</em></h2>
+          <p>Some of our favorite people, gathered in one fairytale.</p>
+        </div>
+        <div class="photo-grid">
+          <figure class="memory-card memory-baby reveal">
+            <div class="memory-image"><img src="assets/pahal-placeholder.jpg" alt="Illustrated placeholder baby portrait; replace with Pahal's photo" loading="lazy" /></div>
+            <figcaption><span>Pahal, our little butterfly</span><i aria-hidden="true">✦</i></figcaption>
+            <span class="photo-note">PLACEHOLDER ART</span>
+          </figure>
+          <figure class="memory-card memory-family reveal">
+            <div class="memory-image"><img src="assets/family-placeholder.jpg" alt="Illustrated placeholder family portrait; replace with your family photo" loading="lazy" /></div>
+            <figcaption><span>Surrounded by love</span><i aria-hidden="true">✧</i></figcaption>
+            <span class="photo-note">PLACEHOLDER ART</span>
+          </figure>
+        </div>
+      </section>
+
+      <section class="journey-section section-shell" id="journey" aria-labelledby="journey-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> A year in fairytales</p>
+          <h2 id="journey-title">Pahal's <em>first year</em></h2>
+          <p>A few chapters from the story so far.</p>
+        </div>
+        <ol class="journey-track">
+          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">🌷</span><div><p class="detail-label">CHAPTER ONE</p><h3>The day a butterfly arrived</h3><p>The start of the greatest story our family has ever told.</p></div></li>
+          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">😊</span><div><p class="detail-label">CHAPTER TWO</p><h3>First smiles and giggles</h3><p>Every little laugh turned into a moment we will never forget.</p></div></li>
+          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">👣</span><div><p class="detail-label">CHAPTER THREE</p><h3>First wobbly steps</h3><p>From tiny toes to brave little steps across the room.</p></div></li>
+          <li class="journey-step reveal"><span class="step-dot" aria-hidden="true">🎉</span><div><p class="detail-label">CHAPTER FOUR</p><h3>One whole year!</h3><p>Come and celebrate every chapter with us.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="highlights-section section-shell" aria-labelledby="highlights-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> What to expect</p>
+          <h2 id="highlights-title">Three little <em>surprises</em></h2>
+          <p>Tap a card to flip it over.</p>
+        </div>
+        <div class="flip-grid">
+          <button class="flip-card reveal" type="button" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-emoji" aria-hidden="true">🦋</span><strong>Butterfly Garden</strong><small>Tap to peek inside</small></span>
+              <span class="flip-face flip-back"><strong>Flutter &amp; Fun</strong><small>Butterfly wings, face painting and a glitter corner for every little guest.</small></span>
+            </span>
+          </button>
+          <button class="flip-card reveal" type="button" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-emoji" aria-hidden="true">🎂</span><strong>The Royal Cake</strong><small>Tap to peek inside</small></span>
+              <span class="flip-face flip-back"><strong>Make a Wish</strong><small>All of us will sing, and Pahal gets the first (very messy) slice of cake.</small></span>
+            </span>
+          </button>
+          <button class="flip-card reveal" type="button" aria-pressed="false">
+            <span class="flip-inner">
+              <span class="flip-face flip-front"><span class="flip-emoji" aria-hidden="true">📖</span><strong>Storybook Corner</strong><small>Tap to peek inside</small></span>
+              <span class="flip-face flip-back"><strong>Once Upon a Time</strong><small>A cosy corner with picture books and bedtime stories, read aloud all evening.</small></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="schedule-section section-shell" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> The evening plan</p>
+          <h2 id="schedule-title">How the <em>fairytale</em> unfolds</h2>
+          <p>Timings are a guide and may shift a little on the night.</p>
+        </div>
+        <div class="schedule-list">
+          <div class="schedule-item reveal"><time>6:00 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>Welcome to the royal ball</h3><p>Arrive, find your table and say hello to Pahal.</p></div></div>
+          <div class="schedule-item reveal"><time>6:45 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>Storybook reading</h3><p>Gather around for a bedtime story under the butterflies.</p></div></div>
+          <div class="schedule-item reveal"><time>7:30 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>The royal cake</h3><p>Candles, a birthday song and the very first slice.</p></div></div>
+          <div class="schedule-item reveal"><time>8:00 PM</time><span class="schedule-dot" aria-hidden="true"></span><div><h3>Dinner, dancing &amp; photos</h3><p>Stay as long as the magic lasts.</p></div></div>
+        </div>
+      </section>
+
+      <section class="details-section section-shell" id="details" aria-labelledby="details-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow eyebrow-coral"><span class="eyebrow-line"></span> Your storybook invitation</p>
+          <h2 id="details-title">Save the date,<br /><em>the fairytale awaits.</em></h2>
+          <p>We can't wait to celebrate Pahal's first birthday with you.</p>
+        </div>
+        <div class="scratch-area date-reveal-card reveal" id="scratch-area">
+          <div class="scratch-reveal date-reveal-copy">
+            <p class="detail-label">THE BIG DAY</p>
+            <h3 id="event-date">Sunday, 10 January 2027</h3>
+            <p class="detail-sub" id="event-date-note">A day sprinkled with birthday magic</p>
+            <span class="date-reveal-flower" aria-hidden="true">✧</span>
+          </div>
+          <canvas class="scratch-canvas" id="scratch-canvas" role="button" tabindex="0" aria-label="Scratch to reveal the party date"></canvas>
+        </div>
+        <div class="calendar-card reveal">
+          <div class="calendar-emblem" aria-hidden="true"><strong>10</strong><span>JAN</span></div>
+          <div class="calendar-copy">
+            <p class="detail-label">KEEP A LITTLE MAGIC ON YOUR CALENDAR</p>
+            <p>Save Pahal's big day so you can celebrate with us.</p>
+          </div>
+          <a class="calendar-button" id="calendar-link" href="#details" target="_blank" rel="noreferrer">Add to Calendar <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card detail-time reveal">
+            <div class="detail-icon icon-time"><span>◷</span></div>
+            <p class="detail-label">THE TIME</p>
+            <h3 id="event-time">6:00 PM onwards</h3>
+            <p class="detail-sub">The royal ball begins at six</p>
+          </article>
+          <article class="detail-card detail-place reveal">
+            <div class="detail-icon icon-place"><span>⌖</span></div>
+            <p class="detail-label">THE PLACE</p>
+            <h3 id="venue-name">Seasons 24 Banquets, Dhanori</h3>
+            <p class="detail-sub" id="venue-address">9th Floor, Triaa, Vasantam City Center, Dhanori Rd, Siddartha Nagar, Dhanori, Pune, Maharashtra 411015</p>
+          </article>
+        </div>
+        <div class="map-card reveal" id="map-card">
+          <div class="map-copy">
+            <p class="detail-label">FIND YOUR WAY TO THE FAIRYTALE</p>
+            <h3>Meet us at the castle...<br /><em>well, almost.</em></h3>
+            <p>Seasons 24 Banquets, Dhanori<br />9th Floor, Triaa, Vasantam City Center<br />Dhanori Rd, Pune 411015</p>
+            <a class="button button-dark map-directions" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Seasons+24+Banquets%2C+Dhanori%2C+Pune" target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          </div>
+          <iframe id="map-embed" title="Map to Seasons 24 Banquets, Dhanori" src="https://maps.google.com/maps?q=Seasons+24+Banquets,+Dhanori,+Pune,+Maharashtra+411015&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="countdown-card reveal" id="countdown-card">
+          <div class="countdown-copy">
+            <span class="countdown-sun" aria-hidden="true">✧</span>
+            <div><p class="detail-label">THE FAIRYTALE BEGINS IN</p><p class="countdown-caption" id="countdown-caption">Counting down to Pahal's big day.</p></div>
+          </div>
+          <div class="countdown" id="countdown" hidden aria-live="polite">
+            <div><strong id="days">00</strong><span>days</span></div><i>:</i>
+            <div><strong id="hours">00</strong><span>hours</span></div><i>:</i>
+            <div><strong id="minutes">00</strong><span>mins</span></div><i>:</i>
+            <div><strong id="seconds">00</strong><span>secs</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gifts-section section-shell" id="gifts" aria-label="Dress code and gifts">
+        <div class="gift-cards">
+          <article class="info-card info-dress reveal"><span class="info-icon" aria-hidden="true">👗</span><p class="detail-label">DRESS CODE</p><h3>Pastel fairytale</h3><p>Soft lilacs, blush pinks and butterfly blues, or come as your favourite storybook character.</p></article>
+          <article class="info-card info-gift reveal"><span class="info-icon" aria-hidden="true">🎁</span><p class="detail-label">GIFTS</p><h3>Your presence is the gift</h3><p>If you'd still like to bring something, a book for Pahal's bookshelf would be treasured.</p></article>
+        </div>
+      </section>
+
+      <section class="rsvp-section section-shell" id="rsvp">
+        <div class="rsvp-card reveal">
+          <div class="rsvp-stamp" aria-hidden="true"><span>YOU<br />MAKE<br />IT MAGIC</span><i>✦</i></div>
+          <div class="rsvp-copy">
+            <p class="eyebrow">A final little wish</p>
+            <h2>Will you join<br /><em>our fairytale?</em></h2>
+            <p>We hope you can be part of Pahal's first birthday story. Kindly let us know if you'll be there.</p>
+            <a class="button button-dark" id="rsvp-link" href="#rsvp" hidden>Count me in <span aria-hidden="true">↗</span></a>
+            <span class="rsvp-pending" id="rsvp-pending">RSVP: please share your reply with the family</span>
+          </div>
+          <div class="rsvp-spark" aria-hidden="true">✺</div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-sun" aria-hidden="true">✳</div>
+        <p>Made with <span>♥</span> for our little fairytale</p>
+        <strong>PAHAL IS ONE</strong>
+      </footer>
+    </main>
+    <button class="sound-button" id="sound-button" type="button" aria-label="Turn birthday music on" aria-pressed="false" title="Turn birthday music on"><span aria-hidden="true">♪</span></button>
+    <button class="sparkle-button" id="sparkle-button" type="button" aria-label="Make it sparkle" title="Make it sparkle"><span>✦</span></button>
+    <script src="script.js"></script>
+  </body>
+</html>
